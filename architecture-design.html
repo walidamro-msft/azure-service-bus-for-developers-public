@@ -6,7 +6,7 @@
   <title>Module 2: Azure Messaging Architecture Design</title>
   <script>
     (function () {
-      var t = localStorage.getItem("sb-runtime-theme");
+      var t = localStorage.getItem("workshop-theme");
       document.documentElement.setAttribute("data-theme", (t === "light" || t === "dark") ? t : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     })();
   </script>
@@ -332,26 +332,24 @@ flowchart LR
 flowchart TD
     A{Must data survive while<br/>sender or receiver is offline?}
     A -->|No| B{Need a live connection to a<br/>service behind a firewall?}
-    B -->|Yes| R["<img src='images/azure/03656-icon-service-Hybrid-Connectivity-Hub.svg' alt='' /> Azure Relay"]
+    B -->|Yes| R[Azure Relay]
     B -->|No| X[Use a synchronous API or another connectivity service]
     A -->|Yes| C{Is this a replayable stream of<br/>telemetry or many observations?}
-    C -->|Yes| EH["<img src='images/azure/00039-icon-service-Event-Hubs.svg' alt='' /> Azure Event Hubs"]
+    C -->|Yes| EH["<img src='images/azure/00039-icon-service-Event-Hubs.svg' alt="" /> Azure Event Hubs"]
     C -->|No| D{Is it a fact notification with<br/>push fan-out to handlers?}
-    D -->|Yes| EG["<img src='images/azure/10215-icon-service-Event-Grid-Domains.svg' alt='' /> Azure Event Grid"]
+    D -->|Yes| EG["<img src='images/azure/10215-icon-service-Event-Grid-Domains.svg' alt="" /> Azure Event Grid"]
     D -->|No| E{Need topics, transactions, sessions,<br/>DLQ, scheduling, or JMS?}
-    E -->|Yes| SB["<img src='images/azure/10836-icon-service-Azure-Service-Bus.svg' alt='' /> Azure Service Bus"]
+    E -->|Yes| SB["<img src='images/azure/10836-icon-service-Azure-Service-Bus.svg' alt="" /> Azure Service Bus"]
     E -->|No| F{Is a low-cost polled task queue<br/>with basic semantics enough?}
-    F -->|Yes| SQ["<img src='images/azure/10840-icon-service-Storage-Queue.svg' alt='' /> Azure Queue Storage"]
+    F -->|Yes| SQ[Azure Queue Storage]
     F -->|No| SB
 
-    classDef question fill:#e6f2fb,stroke:#0078d4,color:#10243a,stroke-width:1.5px;
-    classDef result fill:#e7f5e7,stroke:#107c10,color:#12351a,stroke-width:1.5px;
-    classDef other fill:#fff3e3,stroke:#b86100,color:#4a2b00;
-    class A,B,C,D,E,F question;
-    class R,EH,EG,SB,SQ result;
-    class X other;
+    class A,B,C,D,E,F neutral;
+    class R,EH,EG,SB,SQ azure;
+    class X external;
             </pre>
           </div>
+          <p class="diagram-caption">Gray diamonds are decision points. Blue boxes are Azure messaging services. The dashed box suggests a different connectivity approach.</p>
         </section>
 
         <section id="references" class="section-card reveal">

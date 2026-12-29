@@ -6,7 +6,7 @@
   <title>Module 8: Advanced Features</title>
   <script>
     (function () {
-      var t = localStorage.getItem("sb-runtime-theme");
+      var t = localStorage.getItem("workshop-theme");
       document.documentElement.setAttribute("data-theme", (t === "light" || t === "dark") ? t : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     })();
   </script>
